@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T07:56:41.319Z",
+  "title": "Design System: Chit",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Manrope Display",
+        "purpose": "App name and primary headings."
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface-low",
+        "value": "0 2px 7px rgb(27 43 70 / 3%)",
+        "purpose": "Separate working surfaces gently from the cool page ground."
+      },
+      {
+        "name": "balance-anchor",
+        "value": "0 4px 9px rgb(36 67 171 / 15%)",
+        "purpose": "Give the live outstanding-balance panel a quiet offset."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Short, controlled transitions for balance progress and row arrival."
+      },
+      {
+        "name": "control-transition",
+        "value": "160ms ease",
+        "purpose": "Keep button feedback immediate and restrained."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "620px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "Small brand mark and the clear reset action.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">chit</a><button type=\"button\" class=\"ds-nav-action\">New split</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 0 16px; border-bottom: 1px solid var(--disabled); background: var(--paper); } .ds-brand { color: var(--ink); font: 800 20px Manrope, 'Segoe UI', sans-serif; letter-spacing: -0.07em; text-decoration: none; } .ds-nav-action { min-height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--paper); color: var(--muted); cursor: pointer; font: 700 12px 'DM Sans', 'Segoe UI', sans-serif; } .ds-nav-action:hover { border-color: var(--line-strong); background: var(--surface-soft); } .ds-nav-action:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action for sharing a completed split.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Share split</button>",
+      "css": ".ds-primary { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--blue); color: var(--paper); cursor: pointer; font: 700 13px 'DM Sans', 'Segoe UI', sans-serif; transition: background-color 160ms ease, transform 160ms ease; } .ds-primary:hover:not(:disabled) { background: var(--blue-deep); } .ds-primary:active:not(:disabled) { transform: translateY(1px); } .ds-primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } .ds-primary:disabled { background: var(--disabled); color: var(--muted); cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A calm upload action that doesn't compete with the final share.",
+      "html": "<button type=\"button\" class=\"ds-secondary\"><svg aria-hidden=\"true\" viewBox=\"0 0 20 20\"><path d=\"M10 13V3m0 0L6 7m4-4 4 4M4 12v4h12v-4\"/></svg>Upload receipt</button>",
+      "css": ".ds-secondary { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--paper); color: var(--blue-deep); cursor: pointer; font: 700 13px 'DM Sans', 'Segoe UI', sans-serif; } .ds-secondary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .ds-secondary:hover { border-color: var(--blue-pale); background: var(--blue-pale); } .ds-secondary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editable Text Field",
+      "kind": "input",
+      "description": "Quiet inline editing for receipt names and amounts.",
+      "html": "<label class=\"ds-field\"><span>Item name</span><input aria-label=\"Item name\" value=\"Truffle fries\" /></label>",
+      "css": ".ds-field { display: grid; gap: 5px; color: var(--muted); font: 600 11px 'DM Sans', 'Segoe UI', sans-serif; } .ds-field input { min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: 600 13px 'DM Sans', 'Segoe UI', sans-serif; } .ds-field input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Portion Control",
+      "kind": "chip",
+      "description": "An editable per-diner portion amount with half-portion step controls.",
+      "html": "<div class=\"ds-portion\"><span class=\"ds-initial\">A</span><span class=\"ds-name\">Avery</span><button type=\"button\" aria-label=\"Remove half a portion\">−</button><input class=\"ds-count\" type=\"number\" step=\"any\" value=\"0.5\" aria-label=\"Avery's portions\" /><button type=\"button\" aria-label=\"Add half a portion\">+</button></div>",
+      "css": ".ds-portion { min-height: 29px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 5px 3px 3px; border: 1px solid var(--disabled); border-radius: var(--radius-chip); background: var(--surface-field); color: var(--muted); font: 600 10px 'DM Sans', 'Segoe UI', sans-serif; } .ds-initial { width: 18px; height: 18px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--blue-pale); color: var(--blue); font-weight: 800; } .ds-name { max-width: 70px; } .ds-portion button { width: 20px; height: 20px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; } .ds-portion button:hover { background: var(--blue-soft); color: var(--blue-deep); } .ds-portion button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; } .ds-count { width: 38px; min-height: 22px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--blue-anchor); font: 800 11px 'DM Sans', 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; text-align: center; }"
+    },
+    {
+      "name": "Receipt Line",
+      "kind": "custom",
+      "refersTo": "receipt-line",
+      "description": "An item and its portions stay together in the editable ledger.",
+      "html": "<article class=\"ds-line\"><div><strong>Truffle fries</strong><span>$14.00 · 1 portion</span></div><div class=\"ds-assignees\"><span>Avery · 0.5</span><span>Jordan · 0.5</span></div></article>",
+      "css": ".ds-line { display: grid; grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1.4fr); align-items: center; gap: 12px; min-height: 76px; padding: 14px 17px; border-bottom: 1px solid var(--line-soft); background: var(--paper); color: var(--ink-strong); font: 600 12px 'DM Sans', 'Segoe UI', sans-serif; } .ds-line > div:first-child { display: grid; gap: 7px; } .ds-line strong { font-size: 13px; font-weight: 700; } .ds-line > div:first-child span { color: var(--muted); font-size: 11px; } .ds-assignees { display: flex; flex-wrap: wrap; gap: 6px; } .ds-assignees span { padding: 5px 7px; border: 1px solid var(--disabled); border-radius: var(--radius-chip); background: var(--surface-field); color: var(--muted); font-size: 10px; }"
+    },
+    {
+      "name": "Outstanding Balance",
+      "kind": "card",
+      "description": "The unpaid-by-assignment value and progress stay in the group's sightline.",
+      "html": "<section class=\"ds-balance\"><div class=\"ds-balance-head\"><strong>Still to assign</strong><span>●</span></div><b>$9.00</b><p>1 portion left across the receipt.</p><div class=\"ds-meter\"><span></span></div></section>",
+      "css": ".ds-balance { padding: 17px 18px 15px; border-radius: var(--radius); background: var(--blue-anchor); color: var(--paper); box-shadow: 0 4px 9px rgb(36 67 171 / 15%); font-family: 'DM Sans', 'Segoe UI', sans-serif; } .ds-balance-head { display: flex; justify-content: space-between; color: var(--blue-pale); font-size: 12px; } .ds-balance-head span { color: var(--green); } .ds-balance b { display: block; margin-top: 8px; font: 800 34px/1.05 Manrope, 'Segoe UI', sans-serif; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; } .ds-balance p { margin: 6px 0 13px; color: var(--muted-on-blue); font-size: 11px; } .ds-meter { height: 5px; border-radius: var(--radius-pill); background: var(--blue-mid); } .ds-meter span { width: 88%; height: 100%; display: block; border-radius: inherit; background: var(--green); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Item-to-Person Ledger",
+    "overview": "Chit turns a real receipt into a transparent group ledger. Cool, ruled surfaces keep item names and amounts easy to scan; cobalt marks actions and live calculation, while citrus green is reserved for a truly complete split. The interface feels like a precise working tool, not a financial dashboard.\n\nThe receipt stays editable from recognition through sharing. Each item keeps its portion controls close, and the remaining value stays visible beside the people and shared adjustments. Sample content is explicitly labeled; no OCR accuracy is promised.",
+    "keyCharacteristics": [
+      "Cool neutral ground and white ledger surfaces.",
+      "Cobalt actions and a deep-blue live-balance anchor.",
+      "Citrus green reserved for completed allocation.",
+      "Editable receipt rows with adjacent half-portion controls."
+    ],
+    "rules": [
+      {
+        "name": "The Completion Color Rule",
+        "body": "Use citrus green only when all receipt portions have been assigned.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Ledger Rule",
+        "body": "Keep amounts aligned and compact, but never let condensed labels obscure an item's name or a person's total.",
+        "section": "typography"
+      },
+      {
+        "name": "The Proximity Rule",
+        "body": "Portion controls stay beside the receipt line they change; the outstanding balance stays beside the group totals.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Keep recognized receipt details editable and remind diners to verify them.",
+      "Show outstanding value and unassigned portions together.",
+      "Share adjustments equally and make their effect visible per person.",
+      "Preserve keyboard focus, readable contrast, and a usable narrow-screen layout."
+    ],
+    "donts": [
+      "Don't imply receipt recognition is authoritative.",
+      "Don't upload a receipt image to an OCR service.",
+      "Don't use completion color before every portion is assigned.",
+      "Don't hide an unassigned receipt line behind an apparently settled total."
+    ]
+  }
+}
